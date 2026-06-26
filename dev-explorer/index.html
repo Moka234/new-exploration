@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dev Explorer - 探索开发的无限可能</title>
+  <meta name="description" content="教程 · 工具 · 最佳实践 — 为开发者打造的一站式技术探索平台">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body data-page="home">
+  <nav class="navbar">
+    <a href="index.html" class="navbar-logo">
+      <span class="navbar-logo-icon">&lt;/&gt;</span>
+      <span class="navbar-logo-text">Dev Explorer</span>
+    </a>
+
+    <ul class="navbar-links">
+      <li><a href="index.html" class="navbar-link" data-nav-key="home">首页</a></li>
+      <li><a href="#" class="navbar-link" data-nav-key="tutorials">教程</a></li>
+      <li><a href="#" class="navbar-link" data-nav-key="tools">工具</a></li>
+      <li><a href="#" class="navbar-link" data-nav-key="community">社区</a></li>
+    </ul>
+
+    <a href="#" class="navbar-cta">开始探索</a>
+
+    <button class="mobile-menu-btn" aria-label="菜单" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+  </nav>
+
+  <div class="mobile-menu">
+    <ul class="mobile-menu-links">
+      <li><a href="index.html" class="mobile-menu-link active">首页</a></li>
+      <li><a href="#" class="mobile-menu-link">教程</a></li>
+      <li><a href="#" class="mobile-menu-link">工具</a></li>
+      <li><a href="#" class="mobile-menu-link">社区</a></li>
+    </ul>
+  </div>
+
+  <main>
+    <section class="hero-section hero-bg">
+      <div class="hero-content">
+        <p class="hero-label">&gt; developer portal</p>
+        <h1 class="hero-title">探索开发的无限可能</h1>
+        <p class="hero-subtitle">教程 · 工具 · 最佳实践 — 为开发者打造的一站式技术探索平台</p>
+        <div class="hero-buttons">
+          <a href="#articles" class="btn-primary">
+            <span style="font-family: var(--claude-font-mono);">&rarr;</span>
+            开始阅读
+          </a>
+          <a href="#" class="btn-outline">
+            <span style="font-family: var(--claude-font-mono); font-size: var(--claude-text-xs); opacity: 0.7;">{}</span>
+            浏览工具
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="trending-bar">
+      <div class="trending-content">
+        <span class="trending-label">Trending</span>
+        <span class="topic-tag">React</span>
+        <span class="topic-tag">TypeScript</span>
+        <span class="topic-tag">Node.js</span>
+        <span class="topic-tag">Python</span>
+        <span class="topic-tag">Rust</span>
+        <span class="topic-tag">WebAssembly</span>
+        <span class="topic-tag">Docker</span>
+        <span class="topic-tag">Kubernetes</span>
+      </div>
+    </section>
+
+    <section class="content-section" id="articles">
+      <div class="content-container">
+        <div class="content-grid">
+          <div class="fade-in">
+            <h2 class="section-title">最新文章</h2>
+
+            <div class="article-list">
+              <a href="article.html" class="article-card fade-in" style="transition-delay: 0.05s;">
+                <div class="article-category">
+                  <span>React</span>
+                </div>
+                <h3 class="article-title">React Server Components 深度解析：从原理到实践</h3>
+                <p class="article-excerpt">深入理解 React Server Components 的工作机制，探讨流式渲染与 Suspense 的结合方式，以及如何在生产环境中优雅地处理混合渲染策略。</p>
+                <div class="article-meta">
+                  <div class="avatar">L</div>
+                  <span class="article-author">李明</span>
+                  <span class="article-date">2026-06-20</span>
+                  <span class="article-read-time">12 min read</span>
+                </div>
+              </a>
+
+              <a href="article.html" class="article-card fade-in" style="transition-delay: 0.1s;">
+                <div class="article-category">
+                  <span>TypeScript</span>
+                </div>
+                <h3 class="article-title">TypeScript 5.8 类型体操进阶：条件类型与模板字面量</h3>
+                <p class="article-excerpt">掌握 TypeScript 高级类型编程技巧，通过实际案例学习条件类型推断、递归类型映射以及模板字面量类型的灵活运用。</p>
+                <div class="article-meta">
+                  <div class="avatar">W</div>
+                  <span class="article-author">王芳</span>
+                  <span class="article-date">2026-06-18</span>
+                  <span class="article-read-time">8 min read</span>
+                </div>
+              </a>
+
+              <a href="article.html" class="article-card fade-in" style="transition-delay: 0.15s;">
+                <div class="article-category">
+                  <span>Rust</span>
+                </div>
+                <h3 class="article-title">Rust 异步编程实战：Tokio 运行时与 Channel 模式</h3>
+                <p class="article-excerpt">从零构建一个高并发异步服务，学习 Tokio 运行时的调度原理、mpsc 与 oneshot channel 的最佳实践以及错误处理策略。</p>
+                <div class="article-meta">
+                  <div class="avatar">Z</div>
+                  <span class="article-author">张伟</span>
+                  <span class="article-date">2026-06-15</span>
+                  <span class="article-read-time">15 min read</span>
+                </div>
+              </a>
+
+              <a href="article.html" class="article-card fade-in" style="transition-delay: 0.2s;">
+                <div class="article-category">
+                  <span>Docker</span>
+                </div>
+                <h3 class="article-title">多阶段构建优化：将 Docker 镜像体积缩小 90%</h3>
+                <p class="article-excerpt">通过 Alpine 基础镜像、层缓存优化与 .dockerignore 策略，系统性地减小容器镜像大小并加速 CI/CD 构建流程。</p>
+                <div class="article-meta">
+                  <div class="avatar">C</div>
+                  <span class="article-author">陈刚</span>
+                  <span class="article-date">2026-06-12</span>
+                  <span class="article-read-time">6 min read</span>
+                </div>
+              </a>
+
+              <a href="article.html" class="article-card fade-in" style="transition-delay: 0.25s;">
+                <div class="article-category">
+                  <span>Node.js</span>
+                </div>
+                <h3 class="article-title">Node.js 性能调优：事件循环、内存泄漏与 Worker Threads</h3>
+                <p class="article-excerpt">深入 Node.js 事件循环机制，掌握内存泄漏排查方法，并利用 Worker Threads 实现 CPU 密集型任务的并行处理。</p>
+                <div class="article-meta">
+                  <div class="avatar">H</div>
+                  <span class="article-author">黄磊</span>
+                  <span class="article-date">2026-06-10</span>
+                  <span class="article-read-time">10 min read</span>
+                </div>
+              </a>
+
+              <a href="article.html" class="article-card fade-in" style="transition-delay: 0.3s;">
+                <div class="article-category">
+                  <span>WebAssembly</span>
+                </div>
+                <h3 class="article-title">WebAssembly 入门指南：用 Rust 编写浏览器端高性能模块</h3>
+                <p class="article-excerpt">从 Rust 代码编译到 Wasm，再到 JavaScript 集成调用，完整的 WebAssembly 开发工作流入门教程与性能基准测试。</p>
+                <div class="article-meta">
+                  <div class="avatar">S</div>
+                  <span class="article-author">孙悦</span>
+                  <span class="article-date">2026-06-08</span>
+                  <span class="article-read-time">14 min read</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <aside class="sidebar fade-in" style="transition-delay: 0.1s;">
+            <div class="sidebar-card">
+              <h3 class="sidebar-title">热门标签</h3>
+              <div class="tag-cloud">
+                <span class="cloud-tag">React</span>
+                <span class="cloud-tag">TypeScript</span>
+                <span class="cloud-tag">Node.js</span>
+                <span class="cloud-tag">Python</span>
+                <span class="cloud-tag">Rust</span>
+                <span class="cloud-tag">Go</span>
+                <span class="cloud-tag">Docker</span>
+                <span class="cloud-tag">Kubernetes</span>
+                <span class="cloud-tag">GraphQL</span>
+                <span class="cloud-tag">WebAssembly</span>
+                <span class="cloud-tag">CSS</span>
+                <span class="cloud-tag">性能优化</span>
+                <span class="cloud-tag">微服务</span>
+                <span class="cloud-tag">DevOps</span>
+              </div>
+            </div>
+
+            <div class="sidebar-card">
+              <h3 class="sidebar-title">推荐阅读</h3>
+              <div class="sidebar-links">
+                <a href="#" class="sidebar-link">
+                  <p class="sidebar-link-title">2026 前端技术趋势预测</p>
+                  <span class="sidebar-link-date">2026-06-01</span>
+                </a>
+                <a href="#" class="sidebar-link">
+                  <p class="sidebar-link-title">从零搭建 Monorepo：Turborepo 实战指南</p>
+                  <span class="sidebar-link-date">2026-05-28</span>
+                </a>
+                <a href="#" class="sidebar-link">
+                  <p class="sidebar-link-title">AI 辅助编程：Copilot 与 Codeium 深度对比</p>
+                  <span class="sidebar-link-date">2026-05-22</span>
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+{
+  "project": {
+    "name": "Dev Explorer",
+    "path": "/workspace/dev-explorer",
+    "operation": "create",
+    "deviceType": "desktop",
+    "language": "zh-CN",
+    "dashboardMode": false,
+    "replicationMode": null,
+    "sourceUrl": null,
+    "visualSpecExcerpt": null,
+    "styleDefinitionBrief": "Dark developer portal with full-width edge-to-edge layout, warm terracotta brand accent on near-black background, monospace code aesthetic, dense information architecture",
+    "designRead": "developer portal / developers / dark utilitarian / high density / avoid soft rounded pastel",
+    "designDials": {
+      "layoutVariance": 2,
+      "motionIntensity": 2,
+      "visualDensity": 4
+    },
+    "styleContinuityAnchors": null,
+    "specsConstraints": null,
+    "sharedProjectShellContract": {
+      "navigationShell": "full-width top navbar with logo left, nav links center, CTA right; dark surface bg; full-bleed sections",
+      "primaryColorSystem": "single terracotta brand #d97757 for primary CTA, links, accents",
+      "typographySystem": "Inter for body, JetBrains Mono for code snippets and labels",
+      "radiusScale": "4px small, 8px medium, 12px large, 16px xl",
+      "surfaceDepthModel": "border-led dark surfaces; cards use 1px border on raised dark bg; no glow shadows",
+      "ctaStyle": "rounded-lg terracotta bg with white text; hover darkens surface",
+      "alignmentRules": "left-aligned content; grid-based layout; dense rows for article lists"
+    },
+    "generationTree": {
+      "root": {
+        "nodeId": "gen-project-shell",
+        "kind": "project-shell",
+        "pageIds": ["page-home", "page-article"],
+        "output": "partials/project-shell.html",
+        "sharedRegions": ["navbar", "global-bg"],
+        "privateRegions": [],
+        "mutableSlots": ["activeNavItem", "pageTitle"],
+        "status": "planned",
+        "children": [
+          {
+            "nodeId": "gen-page-home",
+            "kind": "page-leaf",
+            "pageIds": ["page-home"],
+            "output": "pages/home.html",
+            "sharedRegions": [],
+            "privateRegions": ["hero section", "article grid", "sidebar", "trending topics"],
+            "mutableSlots": ["activeNavItem", "pageTitle"],
+            "status": "planned",
+            "children": []
+          },
+          {
+            "nodeId": "gen-page-article",
+            "kind": "page-leaf",
+            "pageIds": ["page-article"],
+            "output": "pages/article.html",
+            "sharedRegions": [],
+            "privateRegions": ["article header", "article body", "code blocks", "related articles"],
+            "mutableSlots": ["activeNavItem", "pageTitle"],
+            "status": "planned",
+            "children": []
+          }
+        ]
+      }
+    }
+  },
+  "designSource": {
+    "operatingMode": "library-bound",
+    "libraryIdentity": {
+      "name": "Claude",
+      "id": "dl_builtin_claude",
+      "version": 0,
+      "scope": "built-in-global",
+      "path": "/data/user/design_libraries/Claude",
+      "versionSource": "metadata.json"
+    },
+    "libraryPath": "/data/user/design_libraries/Claude",
+    "cssFilePath": "/workspace/dev-explorer/colors_and_type.css",
+    "brandPrefix": "claude",
+    "themeMode": "dark",
+    "designDecisionSummary": "Dark developer portal: near-black bg #141413, warm terracotta brand #d97757, warm white text #faf9f5, card surface #2c2c2b, border #30302e, muted #6e6d68. Inter for body, JetBrains Mono for code. Dense information layout with full-width edge-to-edge sections.",
+    "componentContractKind": "legacy-json",
+    "forbiddenInventedComponents": [],
+    "allowedComponents": [],
+    "styleConstraints": {
+      "radiusMax": 16,
+      "spacingBase": 4,
+      "fontSizeBody": 16,
+      "fontSizeMin": 12,
+      "controlHeightDefault": 36,
+      "controlHeightLarge": 44
+    },
+    "productContext": null,
+    "actualTokenNameReference": [
+      {"semanticPurpose": "Primary background", "tokenName": "claude-background"},
+      {"semanticPurpose": "Primary text", "tokenName": "claude-foreground"},
+      {"semanticPurpose": "Brand primary accent", "tokenName": "claude-primary"},
+      {"semanticPurpose": "Card surface", "tokenName": "claude-card"},
+      {"semanticPurpose": "Border color", "tokenName": "claude-border"},
+      {"semanticPurpose": "Muted text", "tokenName": "claude-muted-foreground"},
+      {"semanticPurpose": "Muted color", "tokenName": "claude-muted"},
+      {"semanticPurpose": "Surface raised", "tokenName": "claude-surface-raised"},
+      {"semanticPurpose": "Destructive/Error", "tokenName": "claude-destructive"},
+      {"semanticPurpose": "Secondary surface", "tokenName": "claude-surface"},
+      {"semanticPurpose": "Brand 600 hover", "tokenName": "claude-brand-600"}
+    ]
+  },
+  "pages": [
+    {
+      "nodeId": "page-home",
+      "slug": "home",
+      "title": "首页",
+      "htmlSrc": "pages/home.html",
+      "pageIndex": 1,
+      "stateGroupId": null,
+      "stateRole": null,
+      "baseStatePageId": null,
+      "sharedShellContract": [],
+      "mutableRegions": [],
+      "derivedFromHtmlSrc": null,
+      "derivationType": "original",
+      "sourcePageId": null,
+      "sourceHtmlSrc": null,
+      "pageType": "information-dense",
+      "businessScenario": "Developer portal homepage: article grid, trending topics, code snippets",
+      "visualNorthStar": "Full-width dark developer homepage with dense article grid, monospace category labels, and warm terracotta accents against near-black background",
+      "compositionPattern": "edge-to-edge full-bleed layout; navbar full-width; hero as thin accent banner; dense content grid below",
+      "continuityAnchors": ["dark full-width shell", "terracotta accent color", "monospace code aesthetic", "dense information layout"],
+      "libraryRestraintMode": false,
+      "uiKitPath": null,
+      "componentPlan": [],
+      "imagePlan": [],
+      "chartsRequired": false,
+      "miniProgramStyle": false,
+      "qualityRisks": ["dense first screen needs clear hierarchy"]
+    },
+    {
+      "nodeId": "page-article",
+      "slug": "article",
+      "title": "文章详情",
+      "htmlSrc": "pages/article.html",
+      "pageIndex": 2,
+      "stateGroupId": null,
+      "stateRole": null,
+      "baseStatePageId": null,
+      "sharedShellContract": [],
+      "mutableRegions": [],
+      "derivedFromHtmlSrc": null,
+      "derivationType": "original",
+      "sourcePageId": null,
+      "sourceHtmlSrc": null,
+      "pageType": "information-dense",
+      "businessScenario": "Technical article reading page with code blocks, author info, and related articles",
+      "visualNorthStar": "Full-width article page with code-highlighted blocks, monospace headings for sections, dense sidebar metadata",
+      "compositionPattern": "single-column article body with code blocks; full-width header with meta info; sidebar on desktop",
+      "continuityAnchors": ["dark full-width shell", "terracotta accent color", "monospace code aesthetic", "dense information layout"],
+      "libraryRestraintMode": false,
+      "uiKitPath": null,
+      "componentPlan": [],
+      "imagePlan": [],
+      "chartsRequired": false,
+      "miniProgramStyle": false,
+      "qualityRisks": ["long article needs readable typography"]
+    }
+  ],
+  "assets": [],
+  "wiringPlan": [
+    {
+      "sourceNodeId": "page-home",
+      "domId": "nav-home",
+      "targetPageId": "page-home"
+    },
+    {
+      "sourceNodeId": "page-home",
+      "domId": "read-article-cta",
+      "targetPageId": "page-article"
+    }
+  ],
+  "hiddenInteractionPlan": [
+    {
+      "sourceNodeId": "page-article",
+      "domId": "nav-home-link",
+      "targetPageId": "page-home",
+      "hideEdge": true,
+      "reason": "back to homepage"
+    }
+  ]
+}

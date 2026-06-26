@@ -1,0 +1,81 @@
+{
+  "data": [
+    {
+      "id": "page-home",
+      "title": "首页",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1750896000000,
+      "canvasData": {
+        "x": 84,
+        "y": 144,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/home.html",
+        "interactions": [
+          {
+            "domId": "read-article-cta",
+            "targetPageId": "page-article",
+            "transitionLabel": "阅读文章"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-article",
+      "title": "文章详情",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1750896000000,
+      "canvasData": {
+        "x": 620,
+        "y": 0,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/article.html",
+        "interactions": [
+          {
+            "domId": "nav-home-link",
+            "targetPageId": "page-home",
+            "hideEdge": true,
+            "transitionLabel": "返回首页"
+          }
+        ]
+      }
+    },
+    {
+      "id": "image-001",
+      "title": "开发者工作台主视觉",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1750896000000,
+      "canvasData": {
+        "x": 0,
+        "y": 1221
+      },
+      "devMetadata": {
+        "imageSrc": "assets/hero-developer.jpg"
+      }
+    }
+  ],
+  "config": {
+    "autoLayout": false,
+    "deviceType": "desktop",
+    "projectName": "Dev Explorer",
+    "designLibrary": {
+      "name": "Claude",
+      "id": "dl_builtin_claude",
+      "version": 0,
+      "scope": "built-in-global",
+      "path": "/data/user/design_libraries/Claude",
+      "versionSource": "metadata.json"
+    },
+    "showEdge": false,
+    "windowSize": {
+      "width": 800,
+      "height": 600
+    }
+  }
+}
