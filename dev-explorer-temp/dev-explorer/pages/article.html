@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>深入理解 React Server Components - Dev Explorer</title>
+    <style id="theme-vars">
+/* Claude Design System — Brand CSS for dev-explorer project */
+/* Prefix: claude */
+
+:root {
+  /* === Color System === */
+  /* Brand palette */
+  --claude-brand-500: #d97757;
+  --claude-brand-400: #b0683f;
+  --claude-brand-600: #e08d6f;
+  --claude-brand-300: #8a5740;
+  --claude-brand-700: #e8a98f;
+  --claude-brand-200: #6b4533;
+  --claude-brand-800: #f0c6b3;
+  --claude-brand-100: #4d3528;
+  --claude-brand-900: #f8e3d8;
+  --claude-brand-50: #3a2a22;
+
+  /* Text */
+  --claude-text-900: #faf9f5;
+  --claude-text-800: #f1f1ef;
+  --claude-text-700: #d8d6cd;
+  --claude-text-600: #c3c0b6;
+  --claude-text-500: #b7b5a9;
+  --claude-text-400: #908e84;
+  --claude-text-300: #6e6d68;
+  --claude-text-200: #46443b;
+  --claude-text-100: #2c2c2b;
+  --claude-text-50: #1b1b19;
+
+  /* Dark mode palette */
+  --claude-primary-foreground: #141413;
+  --claude-accent: #1a1915;
+  --claude-card: #2c2c2b;
+  --claude-secondary-foreground: #30302e;
+  --claude-primary: #d97757;
+  --claude-muted-foreground: #b7b5a9;
+  --claude-secondary: #e9e6dc;
+  --claude-card-foreground: #faf9f5;
+  --claude-destructive: #ef4444;
+  --claude-error-foreground: #ffffff;
+
+  /* Semantic mappings for dark theme */
+  --claude-background: #141413;
+  --claude-foreground: #faf9f5;
+  --claude-surface: #1a1915;
+  --claude-surface-raised: #2c2c2b;
+  --claude-border: #30302e;
+  --claude-muted: #6e6d68;
+  --claude-accent-secondary: #b0683f;
+
+  /* === Typography === */
+  --claude-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --claude-font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace;
+
+  --claude-text-xs: 0.75rem;
+  --claude-text-sm: 0.875rem;
+  --claude-text-base: 1rem;
+  --claude-text-lg: 1.125rem;
+  --claude-text-xl: 1.25rem;
+  --claude-text-2xl: 1.5rem;
+  --claude-text-3xl: 1.875rem;
+  --claude-text-4xl: 2.25rem;
+  --claude-text-5xl: 3rem;
+
+  --claude-leading-tight: 1.25;
+  --claude-leading-snug: 1.375;
+  --claude-leading-normal: 1.5;
+  --claude-leading-relaxed: 1.625;
+
+  --claude-tracking-tight: -0.025em;
+  --claude-tracking-normal: 0;
+  --claude-tracking-wide: 0.025em;
+
+  /* === Spacing === */
+  --claude-space-1: 0.25rem;
+  --claude-space-2: 0.5rem;
+  --claude-space-3: 0.75rem;
+  --claude-space-4: 1rem;
+  --claude-space-5: 1.25rem;
+  --claude-space-6: 1.5rem;
+  --claude-space-8: 2rem;
+  --claude-space-10: 2.5rem;
+  --claude-space-12: 3rem;
+  --claude-space-16: 4rem;
+  --claude-space-20: 5rem;
+  --claude-space-24: 6rem;
+
+  /* === Radius === */
+  --claude-radius-sm: 4px;
+  --claude-radius-md: 8px;
+  --claude-radius-lg: 12px;
+  --claude-radius-xl: 16px;
+  --claude-radius-full: 9999px;
+
+  /* === Shadows === */
+  --claude-shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.05);
+  --claude-shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -2px rgba(0,0,0,0.05);
+  --claude-shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05), 0 4px 6px -4px rgba(0,0,0,0.05);
+
+  /* === Transitions === */
+  --claude-transition-fast: 150ms ease;
+  --claude-transition-base: 200ms ease;
+  --claude-transition-slow: 300ms ease;
+}
+
+/* === Typography Classes === */
+.claude-h1 {
+  font-family: var(--claude-font-sans);
+  font-size: var(--claude-text-5xl);
+  font-weight: 700;
+  line-height: var(--claude-leading-tight);
+  letter-spacing: var(--claude-tracking-tight);
+  color: var(--claude-foreground);
+}
+
+.claude-h2 {
+  font-family: var(--claude-font-sans);
+  font-size: var(--claude-text-3xl);
+  font-weight: 600;
+  line-height: var(--claude-leading-snug);
+  letter-spacing: var(--claude-tracking-tight);
+  color: var(--claude-foreground);
+}
+
+.claude-h3 {
+  font-family: var(--claude-font-sans);
+  font-size: var(--claude-text-2xl);
+  font-weight: 600;
+  line-height: var(--claude-leading-snug);
+  color: var(--claude-foreground);
+}
+
+.claude-h4 {
+  font-family: var(--claude-font-sans);
+  font-size: var(--claude-text-xl);
+  font-weight: 600;
+  line-height: var(--claude-leading-snug);
+  color: var(--claude-foreground);
+}
+
+.claude-body {
+  font-family: var(--claude-font-sans);
+  font-size: var(--claude-text-base);
+  line-height: var(--claude-leading-normal);
+  color: var(--claude-muted-foreground);
+}
+
+.claude-body-sm {
+  font-family: var(--claude-font-sans);
+  font-size: var(--claude-text-sm);
+  line-height: var(--claude-leading-normal);
+  color: var(--claude-muted-foreground);
+}
+
+.claude-caption {
+  font-family: var(--claude-font-sans);
+  font-size: var(--claude-text-xs);
+  line-height: var(--claude-leading-normal);
+  color: var(--claude-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--claude-tracking-wide);
+}
+
+.claude-code {
+  font-family: var(--claude-font-mono);
+  font-size: 0.9em;
+}
+
+.claude-mono {
+  font-family: var(--claude-font-mono);
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--claude-background);
+    --color-foreground: var(--claude-foreground);
+    --color-card: var(--claude-card);
+    --color-card-foreground: var(--claude-card-foreground);
+    --color-primary: var(--claude-primary);
+    --color-primary-foreground: var(--claude-primary-foreground);
+    --color-secondary: var(--claude-secondary);
+    --color-secondary-foreground: var(--claude-secondary-foreground);
+    --color-muted: var(--claude-muted);
+    --color-muted-foreground: var(--claude-muted-foreground);
+    --color-accent: var(--claude-accent);
+    --color-destructive: var(--claude-destructive);
+    --color-border: var(--claude-border);
+  }
+  @layer base {
+    body { background: var(--claude-background); color: var(--claude-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body>
+<div id="app" class="min-h-screen" style="background-color: var(--claude-background);">
+
+  <!-- ===== Top Navbar (fixed, full-width, edge-to-edge) ===== -->
+  <nav class="fixed top-0 left-0 right-0 z-50 h-14 flex items-center justify-between px-6"
+       style="background-color: var(--claude-surface); border-bottom: 1px solid var(--claude-border);">
+
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-2 no-underline" style="color: var(--claude-foreground);">
+      <span class="font-mono text-sm" style="color: var(--claude-primary);">&lt;/&gt;</span>
+      <span class="font-bold text-base tracking-tight" style="font-family: var(--claude-font-sans);">Dev Explorer</span>
+    </a>
+
+    <!-- Center Nav Links -->
+    <ul class="flex items-center gap-8 list-none m-0 p-0">
+      <li>
+        <a href="#" data-dom-id="nav-home-link" data-nav-key="home"
+           class="text-sm transition-colors duration-150 no-underline"
+           style="color: var(--claude-muted-foreground); font-family: var(--claude-font-sans);">
+          首页
+        </a>
+      </li>
+      <li>
+        <a href="#" data-nav-key="tutorials"
+           class="text-sm transition-colors duration-150 no-underline"
+           style="color: var(--claude-muted-foreground); font-family: var(--claude-font-sans);">
+          教程
+        </a>
+      </li>
+      <li>
+        <a href="#" data-nav-key="tools"
+           class="text-sm transition-colors duration-150 no-underline"
+           style="color: var(--claude-muted-foreground); font-family: var(--claude-font-sans);">
+          工具
+        </a>
+      </li>
+      <li>
+        <a href="#" data-nav-key="community"
+           class="text-sm transition-colors duration-150 no-underline"
+           style="color: var(--claude-muted-foreground); font-family: var(--claude-font-sans);">
+          社区
+        </a>
+      </li>
+    </ul>
+
+    <!-- Right CTA -->
+    <a href="#"
+       class="text-sm font-semibold no-underline px-4 py-2 transition-colors duration-150"
+       style="background-color: var(--claude-primary); color: var(--claude-primary-foreground); border-radius: var(--claude-radius-md); font-family: var(--claude-font-sans);">
+      开始探索
+    </a>
+
+  </nav>
+  <!-- ===== End Navbar ===== -->
+
+  <!-- ===== Main Content Area ===== -->
+  <main class="pt-14">
+
+    <!-- ============================== -->
+    <!-- 1. ARTICLE HEADER (full-width) -->
+    <!-- ============================== -->
+    <section style="background-color: var(--claude-surface); background-image: linear-gradient(180deg, var(--claude-surface) 0%, var(--claude-background) 100%);">
+      <div style="max-width: 900px; margin: 0 auto; padding: 48px 24px 40px;">
+
+        <!-- Breadcrumb -->
+        <nav class="font-mono text-xs mb-4" style="color: var(--claude-muted-foreground);">
+          <a href="#" data-dom-id="nav-home-link" class="no-underline hover:underline" style="color: var(--claude-muted-foreground);">首页</a>
+          <span style="margin: 0 8px;">&gt;</span>
+          <a href="#" class="no-underline hover:underline" style="color: var(--claude-muted-foreground);">教程</a>
+          <span style="margin: 0 8px;">&gt;</span>
+          <span>前端开发</span>
+        </nav>
+
+        <!-- Category Tag -->
+        <span class="font-mono text-xs inline-block mb-4" style="color: var(--claude-primary); border: 1px solid var(--claude-primary); padding: 3px 10px; border-radius: var(--claude-radius-full);">// 前端开发</span>
+
+        <!-- Article Title -->
+        <h1 class="mb-4" style="font-family: var(--claude-font-sans); font-size: 2.5rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.025em; color: var(--claude-foreground);">
+          深入理解 React Server Components：从原理到实践
+        </h1>
+
+        <!-- Meta Row -->
+        <div class="flex items-center flex-wrap gap-4 mb-6 font-mono text-xs" style="color: var(--claude-muted-foreground);">
+          <span>Alex Chen</span>
+          <span style="color: var(--claude-border);">·</span>
+          <span>2026-06-20</span>
+          <span style="color: var(--claude-border);">·</span>
+          <span>12 分钟阅读</span>
+          <span style="color: var(--claude-border);">·</span>
+          <span>2.4k 浏览</span>
+        </div>
+
+        <!-- Author Row -->
+        <div class="flex items-center gap-3">
+          <div style="width: 36px; height: 36px; border-radius: var(--claude-radius-full); background: linear-gradient(135deg, var(--claude-primary), var(--claude-brand-300)); flex-shrink: 0;"></div>
+          <div>
+            <div class="text-sm font-semibold" style="color: var(--claude-foreground); font-family: var(--claude-font-sans);">Alex Chen</div>
+            <div class="font-mono text-xs" style="color: var(--claude-muted-foreground);">全栈开发者 · React 核心贡献者 · 专注于 Web 性能优化</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================== -->
+    <!-- 2. ARTICLE BODY (full-width)   -->
+    <!-- ============================== -->
+    <section style="background-color: var(--claude-background);">
+      <div class="flex gap-12" style="max-width: 1100px; margin: 0 auto; padding: 40px 24px 60px;">
+
+        <!-- Main Column -->
+        <div class="article-content" style="flex: 1; min-width: 0; max-width: 900px;">
+
+          <h2 id="section-what" style="margin-top: 0; padding-top: 0; border-top: none;">什么是 Server Components</h2>
+
+          <p>
+            React Server Components（RSC）是 React 团队提出的一种全新组件架构范式。与传统的客户端渲染不同，Server Components 在服务端完成渲染，其产物是特殊的序列化格式，可以直接流式传输到客户端。这意味着组件的渲染逻辑、数据获取和依赖项都不会被包含在发送到浏览器的 JavaScript bundle 中。
+          </p>
+          <p>
+            核心区别在于：<span class="inline-code">React Server Component</span> 不能包含交互逻辑（如 <span class="inline-code">useState</span>、<span class="inline-code">useEffect</span>），也不能监听浏览器事件。它们专注于数据的获取、展示和组合。而客户端组件（通过 <span class="inline-code">'use client'</span> 指令声明）则负责处理用户交互和浏览器 API 调用。这种明确的职责划分让开发者能够更清晰地组织代码。
+          </p>
+
+          <!-- Code Block 1 -->
+          <div class="code-block">
+            <div class="code-block-header">
+              <span>javascript</span>
+              <button type="button">复制</button>
+            </div>
+            <pre><span class="cm">// 这是一个 Server Component 示例</span>
+<span class="cm">// 注意：文件顶部没有 'use client' 指令</span>
+
+<span class="kw">async function</span> <span class="fn">ArticleList</span>({ <span class="attr">category</span> }) {
+  <span class="cm">// 直接在组件内部进行数据获取</span>
+  <span class="kw">const</span> articles = <span class="kw">await</span> <span class="fn">fetchArticles</span>(category);
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;section&gt;</span>
+      <span class="tag">&lt;h2&gt;</span>{category}<span class="tag">&lt;/h2&gt;</span>
+      {articles.<span class="fn">map</span>(article =&gt; (
+        <span class="tag">&lt;article</span> <span class="attr">key</span>={article.id}<span class="tag">&gt;</span>
+          <span class="tag">&lt;h3&gt;</span>{article.title}<span class="tag">&lt;/h3&gt;</span>
+          <span class="tag">&lt;p&gt;</span>{article.excerpt}<span class="tag">&lt;/p&gt;</span>
+        <span class="tag">&lt;/article&gt;</span>
+      ))}
+    <span class="tag">&lt;/section&gt;</span>
+  );
+}
+
+<span class="kw">export default</span> ArticleList;</pre>
+          </div>
+
+          <p>
+            上面的代码展示了 Server Component 的典型用法。可以看到，<span class="inline-code">ArticleList</span> 组件直接使用 <span class="inline-code">async/await</span> 进行数据获取，无需借助 <span class="inline-code">useEffect</span> 或任何状态管理库。这不仅简化了数据流的处理，还使得首屏渲染的等待时间大幅减少，因为服务端可以直接访问数据库和内部 API。
+          </p>
+
+          <h2 id="section-how">工作原理</h2>
+
+          <p>
+            React Server Components 的工作原理基于一种称为 <span class="inline-code">"RSC Payload"</span> 的序列化格式。当服务端处理一个页面请求时，React 会遍历组件树，将 Server Component 渲染为类似于 JSON 的结构，而将 Client Component 的引用以占位符的形式保留。这个 Payload 会通过流式传输（Streaming）的方式发送到客户端。
+          </p>
+          <p>
+            在客户端，React 接收并解析这个 Payload，重建完整的组件树。Client Component 的代码按需加载，并在正确的位置"缝合"到 Server Component 的输出中。整个过程中，Server Component 的实际代码从未发送到浏览器——浏览器只接收到渲染结果。这就是 RSC 实现"零 bundle size"组件的关键机制。
+          </p>
+
+          <!-- Key Point Callout -->
+          <div class="callout">
+            <div class="flex items-start">
+              <span class="callout-icon">//</span>
+              <div class="callout-text">
+                <strong style="color: var(--claude-foreground);">核心要点：</strong>Server Components 的代码不会被打包到客户端 JavaScript 中。它们在服务端执行，只将渲染结果（HTML/序列化格式）发送到客户端。这意味着你可以自由地在 Server Component 中引入大型依赖（如 markdown 解析器、数据库驱动），而不必担心 bundle 体积膨胀。
+              </div>
+            </div>
+          </div>
+
+          <p>
+            流式传输是另一个重要特性。React 不需要等待整个页面渲染完成才发送响应。通过 <span class="inline-code">renderToPipeableStream</span> 或 Next.js App Router 的内置支持，页面的各个部分可以在准备就绪后立即发送，配合 <span class="inline-code">Suspense</span> 边界实现渐进式加载体验。
+          </p>
+
+          <!-- Code Block 2 -->
+          <div class="code-block">
+            <div class="code-block-header">
+              <span>javascript</span>
+              <button type="button">复制</button>
+            </div>
+            <pre><span class="cm">// 使用 Suspense 实现流式加载</span>
+<span class="kw">import</span> { Suspense } <span class="kw">from</span> <span class="str">'react'</span>;
+<span class="kw">import</span> ArticleContent <span class="kw">from</span> <span class="str">'./ArticleContent'</span>;
+<span class="kw">import</span> CommentSection <span class="kw">from</span> <span class="str">'./CommentSection'</span>;
+<span class="kw">import</span> LoadingSpinner <span class="kw">from</span> <span class="str">'./LoadingSpinner'</span>;
+
+<span class="kw">export default function</span> <span class="fn">ArticlePage</span>({ <span class="attr">params</span> }) {
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div</span> <span class="attr">className</span>=<span class="str">"article-layout"</span><span class="tag">&gt;</span>
+      <span class="cm">{/* 文章主体 - 优先加载 */}</span>
+      <span class="tag">&lt;Suspense</span> <span class="attr">fallback</span>={<span class="tag">&lt;LoadingSpinner /&gt;</span>}<span class="tag">&gt;</span>
+        <span class="tag">&lt;ArticleContent</span> <span class="attr">id</span>={params.id} <span class="tag">/&gt;</span>
+      <span class="tag">&lt;/Suspense&gt;</span>
+
+      <span class="cm">{/* 评论区 - 延迟加载 */}</span>
+      <span class="tag">&lt;Suspense</span> <span class="attr">fallback</span>={<span class="tag">&lt;p&gt;</span>加载评论中...<span class="tag">&lt;/p&gt;</span>}<span class="tag">&gt;</span>
+        <span class="tag">&lt;CommentSection</span> <span class="attr">articleId</span>={params.id} <span class="tag">/&gt;</span>
+      <span class="tag">&lt;/Suspense&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  );
+}</pre>
+          </div>
+
+          <h2 id="section-practice">实际应用</h2>
+
+          <p>
+            在真实项目中，React Server Components 改变了我们思考应用架构的方式。以一个典型的电商产品页面为例：产品信息、价格、库存数据等静态或半静态内容非常适合放在 Server Component 中，而购物车按钮、数量选择器、商品评价的折叠展开等交互功能则使用 Client Component 实现。
+          </p>
+          <p>
+            Next.js App Router 是目前最成熟的 RSC 框架实现。在 App Router 中，<span class="inline-code">app/</span> 目录下的组件默认就是 Server Components，只有明确标记 <span class="inline-code">'use client'</span> 的文件才会被当作 Client Component 处理。这种默认行为鼓励开发者优先考虑服务端渲染，仅在必要时才引入客户端交互，从而获得最佳的性能表现。
+          </p>
+          <p>
+            性能优化方面，RSC 带来的提升是显著的。由于数据获取在服务端完成，减少了客户端的 waterfall 请求；组件代码不发送到浏览器，显著降低了 JavaScript bundle 大小；配合 Streaming 和 Suspense，首屏可交互时间（TTI）可以大幅缩短。在实际基准测试中，迁移到 RSC 架构后的应用平均减少了 <span class="inline-code">40-60%</span> 的客户端 JavaScript 体积。
+          </p>
+
+        </div>
+
+        <!-- Right Sidebar (desktop only) -->
+        <aside class="hidden lg:block" style="width: 240px; flex-shrink: 0;">
+          <div style="position: sticky; top: 80px;">
+
+            <!-- Table of Contents -->
+            <div class="mb-8">
+              <h4 class="font-mono text-xs mb-4" style="color: var(--claude-muted-foreground); text-transform: uppercase; letter-spacing: var(--claude-tracking-wide);">目录</h4>
+              <div style="display: flex; flex-direction: column; gap: 2px;">
+                <a href="#section-what" class="toc-link active">什么是 Server Components</a>
+                <a href="#section-how" class="toc-link">工作原理</a>
+                <a href="#section-practice" class="toc-link">实际应用</a>
+              </div>
+            </div>
+
+            <!-- Related Articles -->
+            <div>
+              <h4 class="font-mono text-xs mb-4" style="color: var(--claude-muted-foreground); text-transform: uppercase; letter-spacing: var(--claude-tracking-wide);">相关文章</h4>
+              <div style="display: flex; flex-direction: column; gap: 16px;">
+                <a href="#" class="no-underline block" style="color: var(--claude-foreground);">
+                  <div class="text-sm font-semibold mb-1" style="font-family: var(--claude-font-sans); line-height: 1.4;">Next.js 15 App Router 完全指南</div>
+                  <div class="font-mono text-xs" style="color: var(--claude-muted-foreground);">2026-06-15</div>
+                </a>
+                <a href="#" class="no-underline block" style="color: var(--claude-foreground);">
+                  <div class="text-sm font-semibold mb-1" style="font-family: var(--claude-font-sans); line-height: 1.4;">React 19 新特性深度解析</div>
+                  <div class="font-mono text-xs" style="color: var(--claude-muted-foreground);">2026-06-10</div>
+                </a>
+                <a href="#" class="no-underline block" style="color: var(--claude-foreground);">
+                  <div class="text-sm font-semibold mb-1" style="font-family: var(--claude-font-sans); line-height: 1.4;">前端性能优化：从 Core Web Vitals 出发</div>
+                  <div class="font-mono text-xs" style="color: var(--claude-muted-foreground);">2026-06-05</div>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ============================== -->
+    <!-- 3. ARTICLE FOOTER (full-width)  -->
+    <!-- ============================== -->
+    <section style="background-color: var(--claude-surface);">
+      <div style="max-width: 1100px; margin: 0 auto; padding: 48px 24px;">
+        <h2 class="mb-6" style="font-family: var(--claude-font-sans); font-size: var(--claude-text-2xl); font-weight: 600; color: var(--claude-foreground);">相关推荐</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <!-- Card 1 -->
+          <a href="#" class="no-underline block" style="background-color: var(--claude-card); border: 1px solid var(--claude-border); border-radius: var(--claude-radius-md); overflow: hidden; transition: border-color var(--claude-transition-fast);"
+             onmouseover="this.style.borderColor='var(--claude-primary)'" onmouseout="this.style.borderColor='var(--claude-border)'">
+            <div style="height: 140px; background: linear-gradient(135deg, var(--claude-card) 0%, var(--claude-brand-50) 50%, var(--claude-surface) 100%);"></div>
+            <div style="padding: 16px;">
+              <span class="font-mono text-xs" style="color: var(--claude-primary);">// 性能优化</span>
+              <div class="text-sm font-semibold mt-2 mb-2" style="color: var(--claude-foreground); font-family: var(--claude-font-sans); line-height: 1.4;">Web Vitals 优化实战：让 LCP 降到 1.5 秒以内</div>
+              <div class="font-mono text-xs" style="color: var(--claude-muted-foreground);">2026-06-18</div>
+            </div>
+          </a>
+
+          <!-- Card 2 -->
+          <a href="#" class="no-underline block" style="background-color: var(--claude-card); border: 1px solid var(--claude-border); border-radius: var(--claude-radius-md); overflow: hidden; transition: border-color var(--claude-transition-fast);"
+             onmouseover="this.style.borderColor='var(--claude-primary)'" onmouseout="this.style.borderColor='var(--claude-border)'">
+            <div style="height: 140px; background: linear-gradient(135deg, var(--claude-surface) 0%, var(--claude-card) 60%, var(--claude-brand-100) 100%);"></div>
+            <div style="padding: 16px;">
+              <span class="font-mono text-xs" style="color: var(--claude-primary);">// 架构</span>
+              <div class="text-sm font-semibold mt-2 mb-2" style="color: var(--claude-foreground); font-family: var(--claude-font-sans); line-height: 1.4;">微前端架构落地指南：Module Federation 实战</div>
+              <div class="font-mono text-xs" style="color: var(--claude-muted-foreground);">2026-06-14</div>
+            </div>
+          </a>
+
+          <!-- Card 3 -->
+          <a href="#" class="no-underline block" style="background-color: var(--claude-card); border: 1px solid var(--claude-border); border-radius: var(--claude-radius-md); overflow: hidden; transition: border-color var(--claude-transition-fast);"
+             onmouseover="this.style.borderColor='var(--claude-primary)'" onmouseout="this.style.borderColor='var(--claude-border)'">
+            <div style="height: 140px; background: linear-gradient(135deg, var(--claude-brand-50) 0%, var(--claude-surface) 40%, var(--claude-card) 100%);"></div>
+            <div style="padding: 16px;">
+              <span class="font-mono text-xs" style="color: var(--claude-primary);">// TypeScript</span>
+              <div class="text-sm font-semibold mt-2 mb-2" style="color: var(--claude-foreground); font-family: var(--claude-font-sans); line-height: 1.4;">TypeScript 5.5 类型体操：高级模式与实践</div>
+              <div class="font-mono text-xs" style="color: var(--claude-muted-foreground);">2026-06-08</div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== -->
+    <!-- 4. COMMENT SECTION (full-width) -->
+    <!-- ============================== -->
+    <section style="background-color: var(--claude-background);">
+      <div style="max-width: 900px; margin: 0 auto; padding: 48px 24px 60px;">
+        <h2 class="mb-6" style="font-family: var(--claude-font-sans); font-size: var(--claude-text-xl); font-weight: 600; color: var(--claude-foreground);">
+          评论 <span class="font-mono text-sm" style="color: var(--claude-muted-foreground);">(3)</span>
+        </h2>
+
+        <!-- Comment 1 -->
+        <div class="comment-item">
+          <div class="flex items-start gap-3">
+            <div style="width: 32px; height: 32px; border-radius: var(--claude-radius-full); background: linear-gradient(135deg, var(--claude-muted), var(--claude-border)); flex-shrink: 0;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="text-sm font-semibold" style="color: var(--claude-foreground); font-family: var(--claude-font-sans);">林小明</span>
+                <span class="font-mono text-xs" style="color: var(--claude-muted-foreground);">2 天前</span>
+              </div>
+              <p class="text-sm" style="color: var(--claude-muted-foreground); line-height: 1.7; margin: 0;">
+                非常详细的解释！关于 RSC Payload 的序列化格式部分，有没有更深入的资料推荐？想了解 React 团队在序列化策略上做了哪些权衡。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comment 2 -->
+        <div class="comment-item">
+          <div class="flex items-start gap-3">
+            <div style="width: 32px; height: 32px; border-radius: var(--claude-radius-full); background: linear-gradient(135deg, var(--claude-primary), var(--claude-brand-300)); flex-shrink: 0;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="text-sm font-semibold" style="color: var(--claude-foreground); font-family: var(--claude-font-sans);">张伟</span>
+                <span class="font-mono text-xs" style="color: var(--claude-muted-foreground);">1 天前</span>
+              </div>
+              <p class="text-sm" style="color: var(--claude-muted-foreground); line-height: 1.7; margin: 0;">
+                在实际项目中迁移到 RSC 架构后，我们确实看到了明显的 bundle 体积减少。不过 Server Component 和 Client Component 之间的数据传递有时候会让代码组织变得复杂，需要仔细规划组件边界。希望能看到更多关于组件拆分策略的文章。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comment 3 -->
+        <div class="comment-item">
+          <div class="flex items-start gap-3">
+            <div style="width: 32px; height: 32px; border-radius: var(--claude-radius-full); background: linear-gradient(135deg, var(--claude-text-200), var(--claude-surface)); flex-shrink: 0;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="text-sm font-semibold" style="color: var(--claude-foreground); font-family: var(--claude-font-sans);">DevOps Wang</span>
+                <span class="font-mono text-xs" style="color: var(--claude-muted-foreground);">5 小时前</span>
+              </div>
+              <p class="text-sm" style="color: var(--claude-muted-foreground); line-height: 1.7; margin: 0;">
+                文章第二个代码示例中的 Suspense 用法很实用。有一个问题：如果 CommentSection 内部有多个异步数据源，React 是怎么处理它们的优先级的？
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+</div>
+
+<script>
+  // Copy button functionality
+  document.querySelectorAll('.code-block-header button').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var codeBlock = btn.closest('.code-block');
+      var pre = codeBlock.querySelector('pre');
+      var text = pre.innerText;
+      navigator.clipboard.writeText(text).then(function() {
+        btn.textContent = '已复制';
+        setTimeout(function() { btn.textContent = '复制'; }, 2000);
+      });
+    });
+  });
+</script>
+
+
+    <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--claude-font-sans);
+      background-color: var(--claude-background);
+      color: var(--claude-foreground);
+    }
+    .article-content p {
+      font-family: var(--claude-font-sans);
+      font-size: var(--claude-text-base);
+      line-height: 1.8;
+      color: var(--claude-muted-foreground);
+      margin-bottom: 1.5rem;
+    }
+    .article-content h2 {
+      font-family: var(--claude-font-sans);
+      font-size: var(--claude-text-2xl);
+      font-weight: 600;
+      color: var(--claude-foreground);
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--claude-border);
+    }
+    .article-content h2:first-child { border-top: none; padding-top: 0; }
+    .inline-code {
+      font-family: var(--claude-font-mono);
+      font-size: 0.875em;
+      background-color: var(--claude-surface-raised);
+      padding: 2px 6px;
+      border-radius: 3px;
+      color: var(--claude-brand-600);
+    }
+    .code-block {
+      background-color: var(--claude-surface);
+      border: 1px solid var(--claude-border);
+      border-radius: var(--claude-radius-md);
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+    .code-block-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--claude-border);
+      background-color: var(--claude-surface);
+    }
+    .code-block-header span {
+      font-family: var(--claude-font-mono);
+      font-size: var(--claude-text-xs);
+      color: var(--claude-muted-foreground);
+      text-transform: uppercase;
+      letter-spacing: var(--claude-tracking-wide);
+    }
+    .code-block-header button {
+      font-family: var(--claude-font-mono);
+      font-size: var(--claude-text-xs);
+      color: var(--claude-muted-foreground);
+      background: none;
+      border: 1px solid var(--claude-border);
+      border-radius: var(--claude-radius-sm);
+      padding: 2px 8px;
+      cursor: pointer;
+      transition: color var(--claude-transition-fast), border-color var(--claude-transition-fast);
+    }
+    .code-block-header button:hover {
+      color: var(--claude-foreground);
+      border-color: var(--claude-muted-foreground);
+    }
+    .code-block pre {
+      padding: 16px;
+      margin: 0;
+      overflow-x: auto;
+      font-family: var(--claude-font-mono);
+      font-size: 0.875rem;
+      line-height: 1.7;
+      color: var(--claude-text-700);
+    }
+    .code-block pre .kw { color: var(--claude-primary); font-weight: 600; }
+    .code-block pre .str { color: var(--claude-brand-700); }
+    .code-block pre .cm { color: var(--claude-muted); font-style: italic; }
+    .code-block pre .fn { color: var(--claude-brand-600); }
+    .code-block pre .tag { color: var(--claude-primary); }
+    .code-block pre .attr { color: var(--claude-brand-700); }
+    .code-block pre .punc { color: var(--claude-text-400); }
+    .code-block pre .num { color: var(--claude-brand-700); }
+    .callout {
+      background-color: var(--claude-surface);
+      border-left: 3px solid var(--claude-primary);
+      padding: 16px 20px;
+      border-radius: 0 var(--claude-radius-md) var(--claude-radius-md) 0;
+      margin-bottom: 1.5rem;
+    }
+    .callout-icon {
+      color: var(--claude-primary);
+      margin-right: 8px;
+      font-family: var(--claude-font-mono);
+    }
+    .callout-text {
+      color: var(--claude-muted-foreground);
+      font-size: var(--claude-text-sm);
+      line-height: 1.7;
+    }
+    .toc-link {
+      font-family: var(--claude-font-sans);
+      font-size: var(--claude-text-sm);
+      color: var(--claude-muted-foreground);
+      text-decoration: none;
+      display: block;
+      padding: 6px 0 6px 12px;
+      border-left: 2px solid var(--claude-border);
+      transition: color var(--claude-transition-fast), border-color var(--claude-transition-fast);
+    }
+    .toc-link:hover { color: var(--claude-foreground); }
+    .toc-link.active {
+      color: var(--claude-primary);
+      border-left-color: var(--claude-primary);
+    }
+    .comment-item {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--claude-border);
+    }
+    .comment-item:last-child { border-bottom: none; }
+  </style>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<div id="app" class="min-h-screen" style="background-color: var(--claude-background);">
+
+  <!-- ===== Top Navbar (fixed, full-width, edge-to-edge) ===== -->
+  <nav class="fixed top-0 left-0 right-0 z-50 h-14 flex items-center justify-between px-6"
+       style="background-color: var(--claude-surface); border-bottom: 1px solid var(--claude-border);">
+
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-2 no-underline" style="color: var(--claude-foreground);">
+      <span class="font-mono text-sm" style="color: var(--claude-primary);">&lt;/&gt;</span>
+      <span class="font-bold text-base tracking-tight" style="font-family: var(--claude-font-sans);">Dev Explorer</span>
+    </a>
+
+    <!-- Center Nav Links -->
+    <ul class="flex items-center gap-8 list-none m-0 p-0">
+
+      <!-- SLOT: activeNavItem -->
+      <!-- Leaf pages replace this comment with an active-state indicator
+           such as a class on the matching <li> or a hidden marker <span data-active-nav="home" /> -->
+
+      <li>
+        <a href="#" data-nav-key="home"
+           class="text-sm transition-colors duration-150 no-underline"
+           style="color: var(--claude-muted-foreground); font-family: var(--claude-font-sans);">
+          首页
+        </a>
+      </li>
+      <li>
+        <a href="#" data-nav-key="tutorials"
+           class="text-sm transition-colors duration-150 no-underline"
+           style="color: var(--claude-muted-foreground); font-family: var(--claude-font-sans);">
+          教程
+        </a>
+      </li>
+      <li>
+        <a href="#" data-nav-key="tools"
+           class="text-sm transition-colors duration-150 no-underline"
+           style="color: var(--claude-muted-foreground); font-family: var(--claude-font-sans);">
+          工具
+        </a>
+      </li>
+      <li>
+        <a href="#" data-nav-key="community"
+           class="text-sm transition-colors duration-150 no-underline"
+           style="color: var(--claude-muted-foreground); font-family: var(--claude-font-sans);">
+          社区
+        </a>
+      </li>
+    </ul>
+
+    <!-- Right CTA -->
+    <a href="#"
+       class="text-sm font-semibold no-underline px-4 py-2 transition-colors duration-150"
+       style="background-color: var(--claude-primary); color: var(--claude-primary-foreground); border-radius: var(--claude-radius-md); font-family: var(--claude-font-sans);">
+      开始探索
+    </a>
+
+  </nav>
+  <!-- ===== End Navbar ===== -->
+
+  <!-- ===== Main Content Area ===== -->
+  <main class="pt-14">
+
+    <!-- SLOT: pageTitle -->
+    <!-- Leaf pages insert page-level title / breadcrumb / meta here -->
+
+    <!-- Page content injected by leaf pages follows below -->
+
+  </main>
+
+</div>

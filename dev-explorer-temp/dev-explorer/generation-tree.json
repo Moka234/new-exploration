@@ -1,0 +1,36 @@
+{
+  "root": {
+    "nodeId": "gen-project-shell",
+    "kind": "project-shell",
+    "pageIds": ["page-home", "page-article"],
+    "output": "partials/project-shell.html",
+    "sharedRegions": ["navbar", "global-bg"],
+    "privateRegions": [],
+    "mutableSlots": ["activeNavItem", "pageTitle"],
+    "status": "generated",
+    "children": [
+      {
+        "nodeId": "gen-page-home",
+        "kind": "page-leaf",
+        "pageIds": ["page-home"],
+        "output": "pages/home.html",
+        "sharedRegions": [],
+        "privateRegions": ["hero section", "article grid", "sidebar", "trending topics"],
+        "mutableSlots": ["activeNavItem", "pageTitle"],
+        "status": "generated",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-article",
+        "kind": "page-leaf",
+        "pageIds": ["page-article"],
+        "output": "pages/article.html",
+        "sharedRegions": [],
+        "privateRegions": ["article header", "article body", "code blocks", "related articles"],
+        "mutableSlots": ["activeNavItem", "pageTitle"],
+        "status": "generated",
+        "children": []
+      }
+    ]
+  }
+}
